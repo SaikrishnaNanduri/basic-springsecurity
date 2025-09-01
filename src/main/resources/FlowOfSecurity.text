@@ -1,0 +1,38 @@
+[ User Opens /login Page ]
+           |
+           v
+[ Submits POST /login with username+password ]
+           |
+           v
+[ HttpSecurity Intercepts ]
+           |
+           v
+[ AuthenticationManager ]
+           |
+           v
+[ DaoAuthenticationProvider ]
+           |
+           v
+[ CustomUserDetailsService loads User from DB ]
+           |
+           v
+[ BCryptPasswordEncoder checks password match ]
+           |
+   [ Valid? ]----No---->[ Redirect /?error=trulogine ]
+           |
+          Yes
+           |
+           v
+[ Store Authentication in SecurityContext ]
+           |
+           v
+[ successHandler() Redirect → /dashboard ]
+           |
+           v
+[ Authorization Rules Check Roles for Every Request ]
+           |
+           v
+[ Session Management → Max 1 active session ]
+           |
+           v
+[ Logout → clear session + cookies → redirect /login?logout=true ]
